@@ -142,6 +142,10 @@ class _MyHomePageState extends State<MyHomePage> {
               decoration: BoxDecoration(
                 border: Border.all(color: Colors.grey),
                 borderRadius: BorderRadius.circular(8),
+                image: const DecorationImage(image: AssetImage('assets/images/fondo_visor.jpg'),
+                fit: BoxFit.cover,
+                alignment: Alignment.centerLeft,
+              ),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -150,14 +154,14 @@ class _MyHomePageState extends State<MyHomePage> {
                   Text(
                     textoSuperior,
                     textAlign: TextAlign.right,
-                    style: const TextStyle(fontSize: 18, color: (Colors.grey),
+                    style: const TextStyle(fontSize: 18, color: (Colors.amber),
                     )
                   ),
                   const SizedBox(height: 4),
                   Text(
                     textoInferior,
                     textAlign: TextAlign.right,
-                    style: const TextStyle(fontSize: 36),
+                    style: const TextStyle(fontSize: 36, color: (Colors.amber)),
                   )
                 ],
               ),
