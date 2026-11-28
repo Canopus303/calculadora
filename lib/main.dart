@@ -12,6 +12,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       title: 'Calculadora',
       theme: ThemeData(colorScheme: .fromSeed(seedColor: const Color.fromARGB(255, 129, 136, 63))),
       home: const MyHomePage(title: 'Calculadora'),
@@ -128,7 +129,8 @@ class _MyHomePageState extends State<MyHomePage> {
         : partes.lastWhere((parte) => parte.isNotEmpty, orElse: () => '0');
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
+        backgroundColor: const Color(0xFF14282B),
+        foregroundColor: const Color(0xFFE8C887),
         title: Text(widget.title),
       ),
       body: Column(
@@ -518,6 +520,26 @@ class _MyHomePageState extends State<MyHomePage> {
                 Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              Expanded(
+                child: Padding(padding: const EdgeInsets.all(2),
+                  child: 
+                  FloatingActionButton(
+                    backgroundColor: const Color(0xF0202528),
+                    foregroundColor: Colors.amber,
+                    elevation: 3,
+                    shape: RoundedSuperellipseBorder(
+                      borderRadius: BorderRadius.circular(40)
+                    ),
+                    onPressed: () {
+                      if (pantalla.isEmpty || pantalla == 'Error') return;
+
+                      pantalla = '($pantalla) * (-1)';
+                      calcular();
+                    },
+                    child: const Text('±'),
+                  ),
+                ),
+              ),
               Expanded(
                 child: Padding(padding: const EdgeInsets.all(2),
                   child: 
