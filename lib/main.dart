@@ -167,352 +167,362 @@ class _MyHomePageState extends State<MyHomePage> {
               ),
             ),
           ),
-          const SizedBox(height: 16),
-          Row(
+          
+          Container(
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/fondo_teclado.jpg'),
+                fit: BoxFit.cover,
+                alignment: Alignment.topCenter,
+              ),
+            ),
+            child: Column(
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: (){
+                          pantalla = '($pantalla)/100';
+                          calcular();
+                        },
+                        child: const Text('%'),
+                        ),
+                      ),              
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: borrarEntrada,
+                        child: const Text('CE'),
+                        ),
+                      ),              
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: borrarTodo,
+                        child: const Text('C'),
+                        ),
+                      ),              
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: borrarCaracter,
+                        child: Icon(Icons.backspace_outlined),
+                        ),
+                      ),              
+                    ),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: (){
+                            pantalla = 'sqrt($pantalla)';
+                            calcular();
+                          },
+                        child: const Text('²√x'),
+                        ), 
+                      ),             
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: (){
+                            pantalla = '($pantalla)^2';
+                            calcular();
+                          },
+                        child: Icon(Icons.superscript),
+                        ),
+                      ),              
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: (){
+                            pantalla = '1/($pantalla)';
+                            calcular();
+                          },
+                        child: const Text('1/X'),
+                        ),
+                      ),              
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('÷'),
+                        child: const Text('÷'),
+                        ), 
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('7'),
+                        child: const Text('7'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('8'),
+                        child: const Text('8'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('9'),
+                        child: const Text('9'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('*'),
+                        child: Icon(Icons.close),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('4'),
+                        child: const Text('4'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                        onPressed: () => escribirNumero('5'),
+                        child: const Text('5'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: () => escribirNumero('6'),
+                          child: const Text('6'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: () => escribirNumero('-'),
+                          child: Icon(Icons.remove),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: () => escribirNumero('1'),
+                          child: const Text('1'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: () => escribirNumero('2'),
+                          child: const Text('2'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(3),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: () => escribirNumero('3'),
+                          child: const Text('3'),
+                        ),
+                      ),
+                    ),
+                    Expanded(
+                      child: Padding(padding: const EdgeInsets.all(2),
+                        child: 
+                        FloatingActionButton(
+                          backgroundColor: const Color(0xF0202528),
+                          foregroundColor: Colors.amber,
+                          elevation: 3,
+                          shape: RoundedSuperellipseBorder(
+                            borderRadius: BorderRadius.circular(40)
+                          ),
+                          onPressed: () => escribirNumero('+'),
+                          child: Icon(Icons.add),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+                Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: (){
-                    pantalla = '($pantalla)/100';
-                    calcular();
-                  },
-                  child: const Text('%'),
-                  ),
-                ),              
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: borrarEntrada,
-                  child: const Text('CE'),
-                  ),
-                ),              
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: borrarTodo,
-                  child: const Text('C'),
-                  ),
-                ),              
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: borrarCaracter,
-                  child: Icon(Icons.backspace_outlined),
-                  ),
-                ),              
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: (){
-                      pantalla = 'sqrt($pantalla)';
-                      calcular();
-                    },
-                  child: const Text('²√x'),
-                  ), 
-                ),             
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: (){
-                      pantalla = '($pantalla)^2';
-                      calcular();
-                    },
-                  child: Icon(Icons.superscript),
-                  ),
-                ),              
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: (){
-                      pantalla = '1/($pantalla)';
-                      calcular();
-                    },
-                  child: const Text('1/X'),
-                  ),
-                ),              
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('÷'),
-                  child: const Text('÷'),
-                  ), 
-                ),
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('7'),
-                  child: const Text('7'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('8'),
-                  child: const Text('8'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('9'),
-                  child: const Text('9'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('*'),
-                  child: Icon(Icons.close),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('4'),
-                  child: const Text('4'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                  onPressed: () => escribirNumero('5'),
-                  child: const Text('5'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: () => escribirNumero('6'),
-                    child: const Text('6'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: () => escribirNumero('-'),
-                    child: Icon(Icons.remove),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: () => escribirNumero('1'),
-                    child: const Text('1'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: () => escribirNumero('2'),
-                    child: const Text('2'),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(3),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: () => escribirNumero('3'),
-                    child: const Text('3'),
-                  ),
-                ),
-              ),
               Expanded(
                 child: Padding(padding: const EdgeInsets.all(2),
                   child: 
                   FloatingActionButton(
-                    backgroundColor: Colors.black54,
-                    foregroundColor: Colors.amber,
-                    elevation: 3,
-                    shape: RoundedSuperellipseBorder(
-                      borderRadius: BorderRadius.circular(40)
-                    ),
-                    onPressed: () => escribirNumero('+'),
-                    child: Icon(Icons.add),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Expanded(
-                child: Padding(padding: const EdgeInsets.all(2),
-                  child: 
-                  FloatingActionButton(
-                    backgroundColor: Colors.black54,
+                    backgroundColor: const Color(0xF0202528),
                     foregroundColor: Colors.amber,
                     elevation: 3,
                     shape: RoundedSuperellipseBorder(
@@ -527,7 +537,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Padding(padding: const EdgeInsets.all(2),
                   child: 
                   FloatingActionButton(
-                    backgroundColor: Colors.black54,
+                    backgroundColor: const Color(0xF0202528),
                     foregroundColor: Colors.amber,
                     elevation: 3,
                     shape: RoundedSuperellipseBorder(
@@ -542,7 +552,7 @@ class _MyHomePageState extends State<MyHomePage> {
                 child: Padding(padding: const EdgeInsets.all(2),
                   child: 
                   FloatingActionButton(
-                    backgroundColor: Colors.black54,
+                    backgroundColor: const Color(0xF0202528),
                     foregroundColor: Colors.amber,
                     elevation: 3,
                     shape: RoundedRectangleBorder(
@@ -554,6 +564,9 @@ class _MyHomePageState extends State<MyHomePage> {
                 ),
               ),
             ],
+          ),
+              ],
+            ),
           ),
         ],
       ),
